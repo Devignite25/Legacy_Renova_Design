@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   // GitHub Pages deployment - update this when you get a custom domain
-  base: '/Legacy_Renova_Design/',
+  base: '/legacy_renova_design/',
   build: {
     outDir: 'dist',
     sourcemap: false,

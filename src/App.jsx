@@ -14,7 +14,7 @@ import Contact from './pages/Contact'
 
 function App() {
   return (
-    <Router basename="/Legacy_Renova_Design">
+    <Router basename="/legacy_renova_design">
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
