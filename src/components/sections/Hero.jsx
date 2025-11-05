@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Button from '../common/Button'
@@ -16,13 +17,8 @@ import './Hero.css'
  * - backgroundImage: Background image URL (optional)
  */
 
-const Hero = ({
-  title = 'Transform Your Space with Luxury Renovation',
-  subtitle = 'Premium craftsmanship and quality made simple. Jacksonville\'s trusted renovation experts.',
-  primaryCTA = { text: 'Get a Free Quote', link: '/contact' },
-  secondaryCTA = { text: 'View Our Work', link: '/portfolio' },
-  backgroundImage,
-}) => {
+const Hero = ({ backgroundImage }) => {
+  const { t } = useTranslation();
   return (
     <section className="hero" style={backgroundImage ? { backgroundImage: `url(${backgroundImage})` } : {}}>
       <div className="hero-overlay"></div>
@@ -33,7 +29,7 @@ const Hero = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <h1 className="hero-title">{title}</h1>
+            <h1 className="hero-title">{t('hero.title')}</h1>
           </motion.div>
 
           <motion.div
@@ -41,7 +37,7 @@ const Hero = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <p className="hero-subtitle">{subtitle}</p>
+            <p className="hero-subtitle">{t('hero.subtitle')}</p>
           </motion.div>
 
           <motion.div
@@ -50,18 +46,16 @@ const Hero = ({
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            <Link to={primaryCTA.link}>
+            <Link to='/contact'>
               <Button variant="primary" size="large">
-                {primaryCTA.text}
+                {t('hero.primaryCTA')}
               </Button>
             </Link>
-            {secondaryCTA && (
-              <Link to={secondaryCTA.link}>
-                <Button variant="outline-light" size="large">
-                  {secondaryCTA.text}
-                </Button>
-              </Link>
-            )}
+            <Link to='/portfolio'>
+              <Button variant="outline-light" size="large">
+                {t('hero.secondaryCTA')}
+              </Button>
+            </Link>
           </motion.div>
         </div>
       </div>

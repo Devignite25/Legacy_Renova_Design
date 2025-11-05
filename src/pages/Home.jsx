@@ -23,39 +23,15 @@ const Home = () => {
 
   return (
     <>
-      <Hero
-        title="Transform Your Space with Luxury Renovation"
-        subtitle="Premium craftsmanship and quality made simple. Jacksonville's trusted renovation experts."
-        primaryCTA={{ text: 'Get a Free Quote', link: '/contact' }}
-        secondaryCTA={{ text: 'View Our Work', link: '/portfolio' }}
-        backgroundImage={getAssetPath('assets/logo.png')}
-      />
+      <Hero backgroundImage={getAssetPath('assets/logo.png')} />
 
-      <ServicesSection
-        services={services}
-        title="Our Services"
-        subtitle="Expert renovation solutions tailored to your needs"
-      />
+      <ServicesSection services={services} />
 
-      <Gallery
-        projects={featuredProjects}
-        title="Featured Projects"
-        subtitle="Transforming spaces with precision and care"
-        showOnHome={6}
-      />
+      <Gallery projects={featuredProjects} showOnHome={6} />
 
-      <Testimonials
-        testimonials={featuredTestimonials}
-        title="What Our Clients Say"
-        subtitle="Trusted by homeowners across Jacksonville"
-      />
+      <Testimonials testimonials={featuredTestimonials} />
 
-      <CTA
-        title="Ready to Transform Your Space?"
-        subtitle="Let's discuss your renovation project and bring your vision to life."
-        primaryButton={{ text: 'Get a Free Quote', link: '/contact' }}
-        secondaryCTA={{ text: 'View Portfolio', link: '/portfolio' }}
-      />
+      <CTA />
     </>
   )
 }

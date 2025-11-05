@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaTimes } from 'react-icons/fa'
@@ -16,12 +17,8 @@ import './Gallery.css'
  * - showOnHome: Number of items to show (optional, default shows all)
  */
 
-const Gallery = ({
-  projects = [],
-  title = 'Our Work',
-  subtitle = 'Transforming spaces with precision and care',
-  showOnHome,
-}) => {
+const Gallery = ({ projects = [], showOnHome }) => {
+  const { t } = useTranslation();
   const [selectedImage, setSelectedImage] = useState(null)
 
   const displayProjects = showOnHome ? projects.slice(0, showOnHome) : projects
@@ -36,9 +33,9 @@ const Gallery = ({
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2>{title}</h2>
+            <h2>{t('gallery.title')}</h2>
             <div className="accent-line"></div>
-            <p className="gallery-subtitle">{subtitle}</p>
+            <p className="gallery-subtitle">{t('gallery.subtitle')}</p>
           </motion.div>
         </div>
 
@@ -58,9 +55,9 @@ const Gallery = ({
                 <img src={project.image} alt={project.title} />
                 <div className="gallery-overlay">
                   <div className="gallery-info">
-                    <h4>{project.title}</h4>
+                    <h4>{t(`projects.items.${project.id}.title`)}</h4>
                     {project.category && (
-                      <span className="gallery-category">{project.category}</span>
+                      <span className="gallery-category">{t(`projects.items.${project.id}.category`)}</span>
                     )}
                   </div>
                 </div>
@@ -83,7 +80,7 @@ const Gallery = ({
             <button
               className="lightbox-close"
               onClick={() => setSelectedImage(null)}
-              aria-label="Close lightbox"
+              aria-label={t('gallery.closeLightbox')}
             >
               <FaTimes />
             </button>
@@ -94,10 +91,10 @@ const Gallery = ({
               exit={{ scale: 0.8 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <img src={selectedImage.image} alt={selectedImage.title} />
+              <img src={selectedImage.image} alt={t(`projects.items.${selectedImage.id}.title`)} />
               <div className="lightbox-info">
-                <h3>{selectedImage.title}</h3>
-                {selectedImage.category && <p>{selectedImage.category}</p>}
+                <h3>{t(`projects.items.${selectedImage.id}.title`)}</h3>
+                {selectedImage.category && <p>{t(`projects.items.${selectedImage.id}.category`)}</p>}
               </div>
             </motion.div>
           </motion.div>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion'
 import { FaQuoteLeft, FaStar } from 'react-icons/fa'
 import Card from '../common/Card'
@@ -15,11 +16,8 @@ import './Testimonials.css'
  * - subtitle: Section subtitle
  */
 
-const Testimonials = ({
-  testimonials = [],
-  title = 'What Our Clients Say',
-  subtitle = 'Trusted by homeowners across Jacksonville',
-}) => {
+const Testimonials = ({ testimonials = [] }) => {
+  const { t } = useTranslation();
   const renderStars = (rating) => {
     return Array.from({ length: 5 }, (_, index) => (
       <FaStar
@@ -38,9 +36,9 @@ const Testimonials = ({
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2>{title}</h2>
+          <h2>{t('testimonials.title')}</h2>
           <div className="accent-line"></div>
-          <p className="testimonials-subtitle">{subtitle}</p>
+          <p className="testimonials-subtitle">{t('testimonials.subtitle')}</p>
         </motion.div>
       </div>
 
@@ -58,7 +56,7 @@ const Testimonials = ({
                 <FaQuoteLeft />
               </div>
               <div className="testimonial-rating">{renderStars(testimonial.rating)}</div>
-              <p className="testimonial-text">"{testimonial.text}"</p>
+              <p className="testimonial-text">"{t(`testimonials.items.${testimonial.id}.text`)}"</p>
               <div className="testimonial-author">
                 <div className="author-info">
                   <h4 className="author-name">{testimonial.name}</h4>

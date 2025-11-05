@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion'
 import Card from '../common/Card'
 import Section from '../common/Section'
@@ -14,11 +15,8 @@ import './ServicesSection.css'
  * - subtitle: Section subtitle
  */
 
-const ServicesSection = ({
-  services = [],
-  title = 'Our Services',
-  subtitle = 'Expert renovation solutions tailored to your needs',
-}) => {
+const ServicesSection = ({ services = [] }) => {
+  const { t } = useTranslation();
   const containerVariants = {
     hidden: {},
     visible: {
@@ -48,9 +46,9 @@ const ServicesSection = ({
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2>{title}</h2>
+          <h2>{t('services.title')}</h2>
           <div className="accent-line"></div>
-          <p className="services-subtitle">{subtitle}</p>
+          <p className="services-subtitle">{t('services.subtitle')}</p>
         </motion.div>
       </div>
 
@@ -69,8 +67,8 @@ const ServicesSection = ({
                 <div className="service-icon">
                   <IconComponent />
                 </div>
-                <h3 className="service-title">{service.title}</h3>
-                <p className="service-description">{service.description}</p>
+                <h3 className="service-title">{t(`services.items.${service.id}.title`)}</h3>
+                <p className="service-description">{t(`services.items.${service.id}.description`)}</p>
               </Card>
             </motion.div>
           )

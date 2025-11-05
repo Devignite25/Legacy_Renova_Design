@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { FaBars, FaTimes, FaPhone } from 'react-icons/fa'
@@ -14,6 +15,7 @@ import './Header.css'
  */
 
 const Header = () => {
+  const { t, i18n } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -55,10 +57,16 @@ const Header = () => {
           <nav className="header-nav desktop-nav">
             {NAVIGATION_LINKS.map((link) => (
               <Link key={link.path} to={link.path} className="nav-link">
-                {link.label}
+                {t(link.label)}
               </Link>
             ))}
           </nav>
+
+          {/* Language Switcher */}
+          <div className="language-switcher">
+            <button onClick={() => i18n.changeLanguage('en')}>🇺🇸 EN</button>
+            <button onClick={() => i18n.changeLanguage('es')}>🇪🇸 ES</button>
+          </div>
 
           {/* CTA Button - Desktop */}
           <div className="header-cta desktop-cta">
@@ -74,7 +82,7 @@ const Header = () => {
           <button
             className="mobile-menu-toggle"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={t('Toggle menu')}
           >
             {isMenuOpen ? <FaTimes /> : <FaBars />}
           </button>
@@ -91,7 +99,7 @@ const Header = () => {
               className="mobile-nav-link"
               onClick={handleLinkClick}
             >
-              {link.label}
+              {t(link.label)}
             </Link>
           ))}
           <div className="mobile-cta">

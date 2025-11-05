@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import Button from '../common/Button'
@@ -17,13 +18,8 @@ import './CTA.css'
  * - background: 'primary' | 'dark' (default: 'primary')
  */
 
-const CTA = ({
-  title = 'Ready to Transform Your Space?',
-  subtitle = 'Let\'s discuss your renovation project and bring your vision to life.',
-  primaryButton = { text: 'Get a Free Quote', link: '/contact' },
-  secondaryButton = { text: 'View Portfolio', link: '/portfolio' },
-  background = 'primary',
-}) => {
+const CTA = ({ background = 'primary' }) => {
+  const { t } = useTranslation();
   return (
     <Section background={background} spacing="large">
       <div className="cta-content">
@@ -34,8 +30,8 @@ const CTA = ({
           transition={{ duration: 0.6 }}
           className="cta-text"
         >
-          <h2 className="cta-title">{title}</h2>
-          <p className="cta-subtitle">{subtitle}</p>
+          <h2 className="cta-title">{t('cta.title')}</h2>
+          <p className="cta-subtitle">{t('cta.subtitle')}</p>
         </motion.div>
 
         <motion.div
@@ -45,18 +41,16 @@ const CTA = ({
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <Link to={primaryButton.link}>
+          <Link to='/contact'>
             <Button variant={background === 'primary' ? 'secondary' : 'primary'} size="large">
-              {primaryButton.text}
+              {t('cta.primaryButton')}
             </Button>
           </Link>
-          {secondaryButton && (
-            <Link to={secondaryButton.link}>
-              <Button variant="outline-light" size="large">
-                {secondaryButton.text}
-              </Button>
-            </Link>
-          )}
+          <Link to='/portfolio'>
+            <Button variant="outline-light" size="large">
+              {t('cta.secondaryButton')}
+            </Button>
+          </Link>
         </motion.div>
       </div>
     </Section>
