@@ -1,0 +1,218 @@
+/* Header Component Styles */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background-color: var(--color-white);
+  z-index: var(--z-index-fixed);
+  transition: all var(--transition-base);
+  border-bottom: var(--border-width-thin) solid transparent;
+}
+
+.header-scrolled {
+  box-shadow: var(--shadow-md);
+  border-bottom-color: var(--color-light-cream);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) 0;
+  transition: padding var(--transition-base);
+}
+
+.header-scrolled .header-content {
+  padding: var(--spacing-sm) 0;
+}
+
+/* ===== LOGO ===== */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  text-decoration: none;
+  z-index: calc(var(--z-index-fixed) + 1);
+}
+
+.header-logo img {
+  height: 70px;
+  width: auto;
+  transition: height var(--transition-base);
+}
+
+.header-scrolled .header-logo img {
+  height: 55px;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-dark);
+  letter-spacing: 0.5px;
+}
+
+/* ===== NAVIGATION ===== */
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xl);
+}
+
+.nav-link {
+  font-family: var(--font-accent);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-dark);
+  text-decoration: none;
+  padding: var(--spacing-sm) 0;
+  position: relative;
+  transition: color var(--transition-base);
+  letter-spacing: 0.5px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+  transition: width var(--transition-base);
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* ===== CTA BUTTON ===== */
+
+.desktop-cta {
+  display: flex;
+}
+
+.desktop-cta a {
+  text-decoration: none;
+}
+
+/* ===== MOBILE MENU ===== */
+
+.mobile-menu-toggle {
+  display: none;
+  font-size: var(--font-size-2xl);
+  color: var(--color-dark);
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: calc(var(--z-index-fixed) + 1);
+  padding: var(--spacing-sm);
+  transition: color var(--transition-base);
+}
+
+.mobile-menu-toggle:hover {
+  color: var(--color-primary);
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-dark);
+  z-index: var(--z-index-fixed);
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-base);
+  overflow-y: auto;
+}
+
+.mobile-menu-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing-5xl) var(--spacing-xl);
+  gap: var(--spacing-xl);
+}
+
+.mobile-nav-link {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-light);
+  text-decoration: none;
+  transition: all var(--transition-base);
+  position: relative;
+  padding: var(--spacing-sm);
+}
+
+.mobile-nav-link:hover {
+  color: var(--color-primary);
+  transform: translateX(10px);
+}
+
+.mobile-cta {
+  margin-top: var(--spacing-2xl);
+}
+
+.mobile-cta a {
+  text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1024px) {
+  .desktop-nav,
+  .desktop-cta {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .mobile-menu {
+    display: block;
+  }
+
+  .logo-text {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (max-width: 640px) {
+  .header-logo img {
+    height: 55px;
+  }
+
+  .header-scrolled .header-logo img {
+    height: 45px;
+  }
+
+  .logo-text {
+    display: none;
+  }
+
+  .mobile-nav-link {
+    font-size: var(--font-size-2xl);
+  }
+}

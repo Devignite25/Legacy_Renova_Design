@@ -1,0 +1,90 @@
+/* Section Component Styles */
+
+.section {
+  width: 100%;
+  position: relative;
+}
+
+/* ===== BACKGROUND VARIANTS ===== */
+
+.section-bg-white {
+  background-color: var(--color-white);
+  color: var(--color-text-dark);
+}
+
+.section-bg-light {
+  background-color: var(--color-light);
+  color: var(--color-text-dark);
+}
+
+.section-bg-dark {
+  background-color: var(--color-dark);
+  color: var(--color-text-light);
+}
+
+.section-bg-dark h1,
+.section-bg-dark h2,
+.section-bg-dark h3,
+.section-bg-dark h4,
+.section-bg-dark h5,
+.section-bg-dark h6 {
+  color: var(--color-text-light);
+}
+
+.section-bg-primary {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+  color: var(--color-white);
+}
+
+.section-bg-primary h1,
+.section-bg-primary h2,
+.section-bg-primary h3,
+.section-bg-primary h4,
+.section-bg-primary h5,
+.section-bg-primary h6 {
+  color: var(--color-white);
+}
+
+/* ===== SPACING VARIANTS ===== */
+
+.section-spacing-small {
+  padding: var(--spacing-3xl) 0;
+}
+
+.section-spacing-medium {
+  padding: var(--spacing-4xl) 0;
+}
+
+.section-spacing-large {
+  padding: var(--spacing-5xl) 0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 1024px) {
+  .section-spacing-small {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .section-spacing-medium {
+    padding: var(--spacing-3xl) 0;
+  }
+
+  .section-spacing-large {
+    padding: var(--spacing-4xl) 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .section-spacing-small {
+    padding: var(--spacing-xl) 0;
+  }
+
+  .section-spacing-medium {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .section-spacing-large {
+    padding: var(--spacing-3xl) 0;
+  }
+}

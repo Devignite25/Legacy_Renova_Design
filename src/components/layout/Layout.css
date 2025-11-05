@@ -1,0 +1,18 @@
+/* Layout Component Styles */
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-top: 80px; /* Account for fixed header height */
+}
+
+@media (max-width: 640px) {
+  .main-content {
+    margin-top: 70px;
+  }
+}

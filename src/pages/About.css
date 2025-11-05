@@ -1,0 +1,116 @@
+/* About Page Styles */
+
+.about-hero h1 {
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-lg);
+}
+
+.about-subtitle {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-muted);
+  max-width: 700px;
+  margin: var(--spacing-lg) auto 0;
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.story-text {
+  margin-top: var(--spacing-2xl);
+}
+
+.story-text p {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-gray);
+  margin-bottom: var(--spacing-xl);
+}
+
+.section-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-gray);
+  max-width: 600px;
+  margin: var(--spacing-lg) auto 0;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-2xl);
+}
+
+.value-card {
+  text-align: center;
+  height: 100%;
+}
+
+.value-icon {
+  font-size: 3.5rem;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.value-card h3 {
+  margin-bottom: var(--spacing-md);
+}
+
+.value-card p {
+  color: var(--color-text-gray);
+  line-height: var(--line-height-relaxed);
+}
+
+.why-choose-us {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-xl);
+  margin-top: var(--spacing-2xl);
+}
+
+.why-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-dark);
+}
+
+.check-icon {
+  color: var(--color-primary);
+  font-size: var(--font-size-xl);
+  flex-shrink: 0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 768px) {
+  .about-subtitle {
+    font-size: var(--font-size-lg);
+  }
+
+  .story-text p {
+    font-size: var(--font-size-base);
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+
+  .why-item {
+    font-size: var(--font-size-base);
+  }
+}

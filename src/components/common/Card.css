@@ -1,0 +1,52 @@
+/* Card Component Styles */
+
+.card {
+  padding: var(--spacing-2xl);
+  border-radius: var(--border-radius-lg);
+  transition: all var(--transition-base);
+}
+
+/* ===== VARIANTS ===== */
+
+.card-default {
+  background-color: var(--color-white);
+}
+
+.card-bordered {
+  background-color: var(--color-white);
+  border: var(--border-width-thin) solid var(--color-light-cream);
+}
+
+.card-elevated {
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-dark {
+  background-color: var(--color-dark);
+  color: var(--color-text-light);
+}
+
+/* ===== HOVER EFFECTS ===== */
+
+.card-hover {
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-xl);
+}
+
+.card-dark.card-hover:hover {
+  box-shadow: var(--shadow-2xl);
+  background-color: var(--color-dark-lighter);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 640px) {
+  .card {
+    padding: var(--spacing-xl);
+  }
+}
