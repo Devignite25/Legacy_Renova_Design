@@ -2,10 +2,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 // https://vite.dev/config/
- export default defineConfig({
-   plugins: [react()],
-   // GitHub Pages deployment - update this when you get a custom domain
-  base: '/Legacy_Renova_Design/',
+export default defineConfig({
+  plugins: [react()],
+  // Custom domain configuration
+  base: '/',
    build: {
      outDir: 'dist',
      sourcemap: false,
